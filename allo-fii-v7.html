@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Allo FII — Premier concept phone sénégalais. Né ici, fait pour le monde.">
+<title>Allo FII — Né Ici. Fait Pour Ici.</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&family=DM+Sans:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #080808;
+  --black-soft: #101010;
+  --black-card: #141414;
+  --black-border: rgba(255,255,255,0.06);
+  --gold: #c9a84c;
+  --gold-light: #e8c97a;
+  --gold-dim: #7a6030;
+  --gold-glow: rgba(201,168,76,0.15);
+  --white: #f0ece4;
+  --white-dim: #7a7268;
+  --accent: #c44d1a;
+  --green: #0a5c3a;
+  --green-bright: #16a163;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── CUSTOM CURSOR ── */
+.cursor {
+  position: fixed;
+  width: 8px; height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transition: transform 0.1s ease;
+  mix-blend-mode: difference;
+}
+.cursor-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 1px solid rgba(201,168,76,0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transition: all 0.15s ease;
+}
+.cursor-ring.hovered { transform: scale(2); border-color: var(--gold); }
+
+/* ── NOISE ── */
+body::after {
+  content:'';
+  position: fixed; inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 9000; opacity:.5;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:1000;
+  padding: 22px 48px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: linear-gradient(to bottom, rgba(8,8,8,0.98) 0%, transparent 100%);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(201,168,76,0.06);
+}
+.nav-brand {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 24px; letter-spacing: 0.2em;
+}
+.nav-brand span { color: var(--gold); }
+.nav-links { display:flex; gap:36px; list-style:none; }
+.nav-links a {
+  text-decoration:none; color: var(--white-dim);
+  font-size: 10px; letter-spacing:0.3em; text-transform:uppercase;
+  transition: color .3s;
+  position: relative; padding-bottom: 4px;
+}
+.nav-links a::after {
+  content:''; position:absolute; bottom:0; left:0; width:0; height:1px;
+  background: var(--gold); transition: width .3s;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { width:100%; }
+.nav-cta {
+  font-size: 10px; letter-spacing:0.25em; text-transform:uppercase;
+  padding: 10px 22px; border: 1px solid var(--gold);
+  color: var(--gold); background: transparent;
+  cursor: none; transition: all .3s;
+}
+.nav-cta:hover { background: var(--gold); color: var(--black); }
+@media(max-width:768px){ nav{padding:16px 20px;} .nav-links,.nav-cta{display:none;} }
+
+/* ── HERO ── */
+.hero {
+  min-height:100vh; display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  position:relative; overflow:hidden; padding: 80px 20px 60px;
+}
+.hero-bg-grid {
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+}
+.hero-orb {
+  position:absolute;
+  width:700px; height:700px;
+  background: radial-gradient(circle, rgba(201,168,76,0.1) 0%, transparent 65%);
+  top:50%; left:50%; transform:translate(-50%,-50%);
+  animation: orbPulse 6s ease-in-out infinite;
+}
+@keyframes orbPulse {
+  0%,100%{ opacity:.6; transform:translate(-50%,-50%) scale(1); }
+  50%{ opacity:1; transform:translate(-50%,-50%) scale(1.08); }
+}
+.hero-eyebrow {
+  font-size:10px; letter-spacing:.5em; color:var(--gold);
+  text-transform:uppercase; margin-bottom:24px;
+  opacity:0; animation: fadeUp .8s .4s forwards;
+  display:flex; align-items:center; gap:12px;
+}
+.hero-eyebrow::before,.hero-eyebrow::after {
+  content:''; width:24px; height:1px; background:var(--gold);
+}
+.hero-title {
+  font-family:'Bebas Neue',sans-serif;
+  font-size: clamp(90px,18vw,220px);
+  line-height:.88; text-align:center; letter-spacing:.03em;
+  opacity:0; animation: fadeUp .8s .6s forwards;
+}
+.hero-title-sub {
+  font-family:'Bebas Neue',sans-serif;
+  font-size: clamp(36px,7vw,90px);
+  color:var(--gold); letter-spacing:.35em;
+  text-align:center; line-height:1;
+  opacity:0; animation: fadeUp .8s .7s forwards;
+}
+.hero-tagline {
+  font-family:'Cormorant Garamond',serif;
+  font-size: clamp(17px,2.2vw,22px);
+  font-style:italic; color:var(--white-dim);
+  margin-top:20px; letter-spacing:.06em;
+  opacity:0; animation: fadeUp .8s .9s forwards;
+}
+@keyframes fadeUp {
+  from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)}
+}
+
+/* ── PHONE CONCEPT ── */
+.phone-wrap {
+  margin-top:56px; position:relative;
+  opacity:0; animation: fadeUp 1s 1.1s forwards;
+}
+.phone-scene {
+  display:flex; gap:40px; align-items:flex-end;
+  justify-content:center; flex-wrap:wrap;
+}
+
+/* Single phone */
+.phone {
+  position:relative; width:200px; height:420px;
+  transition: transform .4s ease;
+}
+.phone:hover { transform: translateY(-10px) rotate(-1deg); }
+.phone.main { width:240px; height:500px; }
+.phone.back-left { transform: rotate(-12deg) translateX(20px); opacity:.7; }
+.phone.back-right { transform: rotate(12deg) translateX(-20px); opacity:.7; }
+.phone.back-left:hover { transform: rotate(-8deg) translateX(10px) translateY(-8px); opacity:1; }
+.phone.back-right:hover { transform: rotate(8deg) translateX(-10px) translateY(-8px); opacity:1; }
+
+.phone-body {
+  width:100%; height:100%;
+  background: linear-gradient(160deg,#202020 0%,#0d0d0d 50%,#1a1a1a 100%);
+  border-radius: 38px;
+  border: 1px solid rgba(201,168,76,0.2);
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.03),
+    0 50px 100px rgba(0,0,0,.95),
+    0 0 80px rgba(201,168,76,0.06),
+    inset 0 1px 0 rgba(255,255,255,0.07);
+  overflow:hidden; position:relative;
+}
+.phone-body::before {
+  content:''; position:absolute; top:0;left:0;right:0;height:50%;
+  background: linear-gradient(165deg,rgba(255,255,255,0.055) 0%,transparent 55%);
+  border-radius:38px 38px 0 0;
+}
+.phone-screen {
+  position:absolute; top:12px;left:9px;right:9px;bottom:12px;
+  background:linear-gradient(175deg,#0c0c14 0%,#07070f 100%);
+  border-radius:29px; overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.phone-screen-glow {
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 90% 50% at 50% 90%, rgba(201,168,76,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 20% 15%, rgba(196,77,26,0.07) 0%, transparent 50%);
+}
+.phone-notch {
+  position:absolute; top:12px;left:50%;transform:translateX(-50%);
+  width:70px;height:24px;
+  background:#050505; border-radius:0 0 16px 16px; z-index:10;
+  display:flex;align-items:center;justify-content:center;gap:5px;
+}
+.notch-cam {
+  width:9px;height:9px;border-radius:50%;
+  background:#111;border:1px solid #222;position:relative;
+}
+.notch-cam::after {
+  content:'';position:absolute;inset:2px;border-radius:50%;
+  background:#0e1c30;box-shadow:0 0 5px rgba(80,140,255,.5);
+}
+.notch-dot { width:5px;height:5px;border-radius:50%;background:#1a0808;box-shadow:0 0 4px rgba(255,60,60,.3); }
+
+.phone-time {
+  font-family:'Cormorant Garamond',serif;
+  font-size:42px;font-weight:300;color:var(--white);
+  position:relative;z-index:1;
+}
+.phone-date-str {
+  font-size:10px;color:var(--white-dim);letter-spacing:.22em;
+  text-transform:uppercase;margin-top:3px;position:relative;z-index:1;
+}
+.phone-wallpaper-word {
+  position:absolute;bottom:20px;left:0;right:0;text-align:center;
+  font-family:'Bebas Neue',sans-serif;font-size:44px;
+  color:rgba(201,168,76,0.12);letter-spacing:.15em;
+}
+.phone-btn-r {
+  position:absolute;right:-2px;top:110px;
+  width:3px;height:60px;
+  background:linear-gradient(to bottom,#282828,#181818);
+  border-radius:0 3px 3px 0;
+}
+.phone-btn-l1 {
+  position:absolute;left:-2px;top:90px;
+  width:3px;height:30px;
+  background:linear-gradient(to bottom,#282828,#181818);
+  border-radius:3px 0 0 3px;
+}
+.phone-btn-l2 {
+  position:absolute;left:-2px;top:130px;
+  width:3px;height:50px;
+  background:linear-gradient(to bottom,#282828,#181818);
+  border-radius:3px 0 0 3px;
+}
+
+/* Camera back */
+.cam-module {
+  position:absolute;top:22px;left:18px;
+  width:65px;height:65px;
+  background:linear-gradient(140deg,#181818,#0e0e0e);
+  border-radius:18px;border:1px solid rgba(201,168,76,0.18);
+  padding:9px;
+  display:grid;grid-template-columns:1fr 1fr;gap:5px;
+  box-shadow:0 6px 24px rgba(0,0,0,.6);
+}
+.cam-lens {
+  width:20px;height:20px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#1a2535,#05080f);
+  border:1px solid #2a2a2a;
+  box-shadow:0 0 6px rgba(60,100,200,.2);
+}
+.cam-lens.sm { width:13px;height:13px;align-self:center; }
+.cam-flash {
+  width:7px;height:7px;border-radius:50%;
+  background:var(--gold);
+  box-shadow:0 0 8px rgba(201,168,76,.7);
+  align-self:flex-end;
+}
+.phone-logo-engraved {
+  position:absolute;bottom:40px;right:50%;transform:translateX(50%);
+  font-family:'Bebas Neue',sans-serif;font-size:11px;
+  letter-spacing:.35em;color:rgba(201,168,76,.22);
+}
+
+/* Reflection */
+.phone-shadow {
+  position:absolute;bottom:-40px;left:50%;transform:translateX(-50%);
+  width:180px;height:30px;
+  background:radial-gradient(ellipse,rgba(201,168,76,.12),transparent 70%);
+  filter:blur(8px);
+}
+
+/* View label badges */
+.phone-view-label {
+  position:absolute; bottom:-32px; left:0;right:0;
+  text-align:center;font-size:9px;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--white-dim);
+}
+
+/* scroll hint */
+.scroll-hint {
+  margin-top:70px;display:flex;flex-direction:column;align-items:center;gap:8px;
+  color:var(--white-dim);font-size:9px;letter-spacing:.4em;text-transform:uppercase;
+  opacity:0;animation:fadeUp .8s 2s forwards;
+}
+.scroll-line {
+  width:1px;height:44px;
+  background:linear-gradient(to bottom,var(--gold),transparent);
+  animation:scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse{0%,100%{opacity:.4;transform:scaleY(1)}50%{opacity:1;transform:scaleY(1.15)}}
+
+/* ── SHARED LAYOUT ── */
+.container { max-width:1140px;margin:0 auto;padding:0 24px; }
+.sec-label {
+  font-size:9px;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);
+  margin-bottom:14px;display:flex;align-items:center;gap:12px;
+}
+.sec-label::before{content:'';width:28px;height:1px;background:var(--gold);}
+.sec-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(34px,5.5vw,62px);font-weight:600;line-height:1.08;margin-bottom:18px;
+}
+.sec-body { color:var(--white-dim);font-size:14px;line-height:1.9;max-width:500px; }
+.divider { width:100%;height:1px;background:rgba(201,168,76,0.08);margin:0; }
+
+/* ── SECTION: DESIGN ── */
+#design { padding:110px 0; }
+.design-intro { display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-bottom:80px; }
+@media(max-width:700px){.design-intro{grid-template-columns:1fr;gap:40px;}}
+
+.design-feature-grid {
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+  background:rgba(201,168,76,0.07);margin-top:50px;
+  border:1px solid rgba(201,168,76,0.07);
+}
+.design-feat {
+  background:var(--black-card);padding:40px 28px;
+  position:relative;overflow:hidden;
+  transition:background .3s;
+}
+.design-feat:hover{background:#191919;}
+.design-feat::after {
+  content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(to right,var(--gold),transparent);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .4s ease;
+}
+.design-feat:hover::after{transform:scaleX(1);}
+.feat-number {
+  font-family:'Bebas Neue',sans-serif;font-size:52px;
+  color:rgba(201,168,76,0.12);line-height:1;margin-bottom:16px;
+}
+.feat-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;font-weight:600;margin-bottom:10px;
+}
+.feat-desc { font-size:13px;color:var(--white-dim);line-height:1.8; }
+@media(max-width:700px){.design-feature-grid{grid-template-columns:1fr;}}
+
+/* ── SECTION: SPECS ── */
+#specs { padding:110px 0;background:var(--black-soft); }
+.specs-hero {
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-bottom:70px;
+}
+@media(max-width:700px){.specs-hero{grid-template-columns:1fr;gap:40px;}}
+
+.spec-bar-list { display:flex;flex-direction:column;gap:20px; }
+.spec-bar-item {}
+.spec-bar-header {
+  display:flex;justify-content:space-between;align-items:baseline;
+  margin-bottom:8px;
+}
+.spec-bar-name { font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--white-dim); }
+.spec-bar-val {
+  font-family:'Bebas Neue',sans-serif;font-size:20px;
+  color:var(--gold);letter-spacing:.08em;
+}
+.spec-bar-track {
+  height:2px;background:rgba(255,255,255,0.06);border-radius:2px;overflow:hidden;
+}
+.spec-bar-fill {
+  height:100%;background:linear-gradient(to right,var(--gold-dim),var(--gold));
+  border-radius:2px;width:0;transition:width 1.2s ease;
+}
+
+.specs-grid-full {
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:rgba(201,168,76,0.07);
+  border:1px solid rgba(201,168,76,0.07);
+}
+@media(max-width:900px){.specs-grid-full{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:500px){.specs-grid-full{grid-template-columns:1fr;}}
+
+.spec-tile {
+  background:var(--black-card);padding:32px 26px;
+  transition:background .3s;position:relative;overflow:hidden;
+}
+.spec-tile:hover{background:#1a1a1a;}
+.spec-tile::before {
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(to right,var(--gold),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.spec-tile:hover::before{opacity:1;}
+.spec-icon { font-size:24px;margin-bottom:14px; }
+.spec-cat { font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:6px; }
+.spec-val {
+  font-family:'Bebas Neue',sans-serif;font-size:26px;
+  letter-spacing:.05em;color:var(--white);line-height:1;margin-bottom:4px;
+}
+.spec-info { font-size:12px;color:var(--white-dim);line-height:1.6; }
+
+/* ── SECTION: IDENTITE ── */
+#identite { padding:110px 0; }
+.identity-layout {display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+@media(max-width:700px){.identity-layout{grid-template-columns:1fr;gap:48px;}}
+
+.brand-card {
+  background:var(--black-card);border:1px solid rgba(201,168,76,0.14);
+  padding:56px 40px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;min-height:400px;
+}
+.brand-card::before {
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 30% 80%,rgba(201,168,76,0.08) 0%,transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 20%,rgba(196,77,26,0.05) 0%,transparent 50%);
+}
+.brand-logo-big { position:relative;z-index:1;text-align:center; }
+.blab-allo {
+  font-family:'Bebas Neue',sans-serif;font-size:80px;
+  letter-spacing:.08em;color:var(--white);display:block;line-height:1;
+}
+.blab-line { width:50px;height:1px;background:var(--gold);margin:10px auto; }
+.blab-fii {
+  font-family:'Bebas Neue',sans-serif;font-size:80px;
+  letter-spacing:.4em;color:var(--gold);display:block;line-height:1;
+}
+.blab-sub {
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:13px;color:var(--white-dim);letter-spacing:.2em;margin-top:16px;
+}
+.blab-flag { font-size:28px;margin-top:20px; }
+
+.identity-story { display:flex;flex-direction:column;gap:28px; }
+.story-block {
+  padding-left:20px;border-left:2px solid rgba(201,168,76,0.2);
+  transition:border-color .3s;
+}
+.story-block:hover{border-color:var(--gold);}
+.story-word {
+  font-family:'Bebas Neue',sans-serif;font-size:18px;
+  letter-spacing:.25em;color:var(--gold);margin-bottom:6px;
+}
+.story-def { font-size:14px;line-height:1.85;color:var(--white-dim); }
+.story-def strong{color:var(--white);font-weight:400;}
+
+.timeline { margin-top:48px;display:flex;flex-direction:column;gap:0; }
+.timeline-item {
+  display:flex;gap:20px;padding:20px 0;
+  border-bottom:1px solid rgba(255,255,255,0.04);
+}
+.tl-dot {
+  flex-shrink:0;width:10px;height:10px;border-radius:50%;
+  border:1px solid var(--gold);background:transparent;
+  margin-top:4px;position:relative;
+}
+.tl-dot::after {
+  content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:4px;height:4px;border-radius:50%;background:var(--gold);
+}
+.tl-content {}
+.tl-phase{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:4px;}
+.tl-text{font-size:13px;line-height:1.7;color:var(--white-dim);}
+.tl-text strong{color:var(--white);font-weight:400;}
+
+/* ── SECTION: COULEURS ── */
+#couleurs { padding:110px 0;background:var(--black-soft); }
+.colors-intro{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-bottom:70px;}
+@media(max-width:700px){.colors-intro{grid-template-columns:1fr;gap:40px;}}
+
+.color-selector { display:flex;flex-direction:column;gap:12px; }
+.color-btn {
+  display:flex;align-items:center;gap:16px;
+  padding:16px 20px;background:transparent;
+  border:1px solid rgba(255,255,255,0.06);cursor:none;
+  transition:all .3s;text-align:left;
+}
+.color-btn:hover,.color-btn.active {
+  border-color:var(--gold);background:rgba(201,168,76,0.04);
+}
+.color-swatch-dot { width:28px;height:28px;border-radius:50%;flex-shrink:0; }
+.dot-midnight{background:linear-gradient(135deg,#1e1e1e,#080808);}
+.dot-gold{background:linear-gradient(135deg,#c9a84c,#8a6030);}
+.dot-sand{background:linear-gradient(135deg,#d4a96a,#8c6040);}
+.dot-terracotta{background:linear-gradient(135deg,#8b3a2a,#4a1810);}
+.dot-forest{background:linear-gradient(135deg,#1a4a2a,#0a2014);}
+
+.color-btn-info{}
+.color-btn-name{font-size:13px;color:var(--white);margin-bottom:2px;}
+.color-btn-inspo{font-size:11px;color:var(--white-dim);font-style:italic;}
+.color-btn-badge{
+  margin-left:auto;font-size:8px;padding:3px 8px;
+  border:1px solid var(--gold);color:var(--gold);letter-spacing:.2em;text-transform:uppercase;
+  opacity:0;transition:opacity .3s;flex-shrink:0;
+}
+.color-btn.active .color-btn-badge{opacity:1;}
+
+/* Big color display */
+.color-display-wrap{position:relative;}
+.color-display {
+  aspect-ratio:.5;border-radius:36px;
+  display:flex;align-items:center;justify-content:center;
+  transition:background 0.5s ease;
+  position:relative;overflow:hidden;
+  border:1px solid rgba(201,168,76,0.15);
+  box-shadow:0 40px 100px rgba(0,0,0,.9), 0 0 60px rgba(201,168,76,0.05);
+}
+.color-display::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:50%;
+  background:linear-gradient(165deg,rgba(255,255,255,0.06) 0%,transparent 60%);
+  border-radius:36px 36px 0 0;
+}
+.color-display-name{
+  position:absolute;bottom:30px;left:0;right:0;text-align:center;
+  font-family:'Bebas Neue',sans-serif;font-size:28px;
+  letter-spacing:.2em;color:rgba(255,255,255,0.2);
+}
+.cd-midnight{background:linear-gradient(160deg,#1c1c1c 0%,#080808 50%,#161616 100%);}
+.cd-gold{background:linear-gradient(160deg,#c9a84c 0%,#6a5020 50%,#a88030 100%);}
+.cd-sand{background:linear-gradient(160deg,#c0956a 0%,#6a4020 50%,#9a7050 100%);}
+.cd-terracotta{background:linear-gradient(160deg,#7a3020 0%,#3a1008 50%,#601a0a 100%);}
+.cd-forest{background:linear-gradient(160deg,#1a4a2a 0%,#081808 50%,#122a18 100%);}
+
+/* ── MANIFESTO ── */
+#manifesto {
+  padding:130px 20px;text-align:center;
+  background:var(--black);
+  border-top:1px solid rgba(201,168,76,0.08);
+  position:relative;overflow:hidden;
+}
+#manifesto::before{
+  content:'FII';position:absolute;
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(200px,35vw,420px);
+  color:rgba(201,168,76,0.025);top:50%;left:50%;
+  transform:translate(-50%,-50%);pointer-events:none;letter-spacing:.1em;
+}
+.manifesto-quote {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(24px,4.5vw,52px);
+  font-weight:300;font-style:italic;
+  line-height:1.45;max-width:820px;margin:0 auto 36px;
+  position:relative;z-index:1;
+}
+.manifesto-quote em{color:var(--gold);font-style:normal;}
+.manifesto-source{font-size:10px;letter-spacing:.4em;color:var(--white-dim);text-transform:uppercase;}
+
+.values-row{
+  display:flex;justify-content:center;gap:60px;margin-top:70px;flex-wrap:wrap;
+}
+.value-pill{
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+}
+.value-icon{font-size:28px;}
+.value-label{font-size:9px;letter-spacing:.35em;text-transform:uppercase;color:var(--white-dim);}
+
+/* ── MISE EN LIGNE GUIDE ── */
+#online {
+  padding:110px 0;background:var(--black-soft);
+  border-top:1px solid rgba(201,168,76,0.08);
+}
+.online-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:60px;
+}
+@media(max-width:700px){.online-grid{grid-template-columns:1fr;gap:36px;}}
+
+.online-card{
+  background:var(--black-card);border:1px solid rgba(255,255,255,0.06);
+  padding:36px 30px;position:relative;overflow:hidden;
+}
+.online-card.recommended{border-color:rgba(201,168,76,0.3);}
+.rec-badge{
+  position:absolute;top:20px;right:20px;
+  font-size:8px;padding:4px 10px;
+  background:var(--gold);color:var(--black);
+  letter-spacing:.2em;text-transform:uppercase;font-weight:500;
+}
+.online-num{
+  font-family:'Bebas Neue',sans-serif;font-size:60px;
+  color:rgba(201,168,76,0.1);line-height:1;margin-bottom:16px;
+}
+.online-title{
+  font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;
+  margin-bottom:12px;
+}
+.online-desc{font-size:13px;color:var(--white-dim);line-height:1.8;margin-bottom:24px;}
+.online-steps{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.online-steps li{
+  display:flex;gap:12px;font-size:13px;color:var(--white-dim);
+  padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.04);
+  align-items:flex-start;
+}
+.step-num{
+  flex-shrink:0;width:22px;height:22px;border-radius:50%;
+  background:rgba(201,168,76,0.1);color:var(--gold);
+  font-size:10px;display:flex;align-items:center;justify-content:center;
+  font-weight:500;margin-top:1px;
+}
+.online-link{
+  display:inline-block;margin-top:20px;
+  font-size:10px;letter-spacing:.3em;text-transform:uppercase;
+  padding:12px 24px;border:1px solid var(--gold);color:var(--gold);
+  text-decoration:none;transition:all .3s;
+}
+.online-link:hover{background:var(--gold);color:var(--black);}
+
+/* ── FOOTER ── */
+footer{
+  padding:70px 48px 40px;
+  border-top:1px solid rgba(255,255,255,0.04);
+  display:grid;grid-template-columns:1fr auto 1fr;
+  align-items:center;gap:20px;
+}
+@media(max-width:700px){footer{grid-template-columns:1fr;text-align:center;padding:50px 20px 30px;}}
+.footer-brand{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:.15em;}
+.footer-brand span{color:var(--gold);}
+.footer-center{text-align:center;}
+.footer-flag{font-size:32px;margin-bottom:8px;}
+.footer-made{font-size:9px;letter-spacing:.35em;text-transform:uppercase;color:var(--white-dim);}
+.footer-right{text-align:right;}
+@media(max-width:700px){.footer-right{text-align:center;}}
+.footer-copy{font-size:11px;color:var(--white-dim);}
+.footer-dream{font-size:10px;color:var(--gold-dim);margin-top:4px;font-style:italic;}
+
+/* ══════════════════════════════════════
+   FLIP VIEWER — classes isolées fv-
+   Aucun conflit avec le reste du site
+══════════════════════════════════════ */
+.phone-viewer {
+  display:flex; gap:60px; align-items:center;
+  justify-content:center; margin-top:70px; flex-wrap:wrap;
+}
+
+/* Container 3D */
+.fv-wrap {
+  width:220px; height:470px;
+  perspective:1400px;
+  cursor:none; flex-shrink:0;
+}
+.fv-inner {
+  width:100%; height:100%;
+  position:relative;
+  transform-style:preserve-3d;
+  transition:transform 1s cubic-bezier(0.4,0,0.2,1);
+}
+.fv-wrap:hover .fv-inner,
+.fv-wrap.flipped .fv-inner {
+  transform:rotateY(180deg);
+}
+
+/* Faces communes */
+.fv-front, .fv-back {
+  position:absolute; top:0; left:0;
+  width:100%; height:100%;
+  border-radius:40px;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  overflow:hidden;
+}
+
+/* ── FACE AVANT ── */
+.fv-front {
+  background:linear-gradient(168deg,#1e1e1e 0%,#0a0a0a 55%,#161616 100%);
+  border:1.5px solid rgba(201,168,76,0.25);
+  box-shadow:
+    0 60px 120px rgba(0,0,0,0.96),
+    0 0 0 1px rgba(255,255,255,0.03),
+    0 0 60px rgba(201,168,76,0.07),
+    inset 0 1px 0 rgba(255,255,255,0.08);
+}
+/* Bords slim — reflet métallique */
+.fv-edge-shine {
+  position:absolute; top:0;left:0;right:0;height:48%;
+  background:linear-gradient(168deg,rgba(255,255,255,0.06) 0%,transparent 60%);
+  border-radius:40px 40px 0 0; pointer-events:none; z-index:3;
+}
+
+/* Frame top — bord slim 10px avec speaker */
+.fv-frame-top {
+  position:absolute; top:0;left:0;right:0;
+  height:12px;
+  display:flex; align-items:center; justify-content:center;
+  z-index:2;
+}
+.fv-speaker-top {
+  width:34px; height:4px; border-radius:2px;
+  background:linear-gradient(to right,#1a1a1a,#282828,#1a1a1a);
+  box-shadow:inset 0 1px 1px rgba(0,0,0,.6);
+}
+
+/* Screen */
+.fv-screen {
+  position:absolute;
+  top:12px; left:6px; right:6px; bottom:12px;
+  background:linear-gradient(178deg,#0b0b14,#06060e);
+  border-radius:34px;
+  overflow:hidden;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+}
+.fv-screen-glow {
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 90% 45% at 50% 95%,rgba(201,168,76,0.2) 0%,transparent 60%),
+    radial-gradient(ellipse 60% 35% at 15% 15%,rgba(196,77,26,0.07) 0%,transparent 50%);
+  pointer-events:none;
+}
+
+/* Punch-hole notch */
+.fv-notch {
+  position:absolute; top:10px; left:50%;
+  transform:translateX(-50%);
+  width:78px; height:26px;
+  background:#050505;
+  border-radius:0 0 18px 18px;
+  z-index:4;
+  display:flex; align-items:center; justify-content:center; gap:5px;
+}
+.fv-notch-ir {
+  width:5px; height:5px; border-radius:50%;
+  background:#1a0808; box-shadow:0 0 5px rgba(255,50,50,0.4);
+}
+.fv-notch-cam {
+  width:10px; height:10px; border-radius:50%;
+  background:#111; border:1px solid #222; position:relative;
+}
+.fv-notch-cam::after {
+  content:''; position:absolute; inset:2px; border-radius:50%;
+  background:#0c1a30; box-shadow:0 0 6px rgba(80,140,255,0.55);
+}
+.fv-notch-dot {
+  width:4px; height:4px; border-radius:50%;
+  background:rgba(100,160,255,0.65);
+  box-shadow:0 0 5px rgba(100,160,255,0.9);
+  animation:fvFaceId 4s ease-in-out infinite;
+}
+@keyframes fvFaceId {
+  0%,88%,100%{opacity:0.5}
+  94%{opacity:1;transform:scale(1.4)}
+}
+
+/* Time & date */
+.fv-time {
+  font-family:'Cormorant Garamond',serif;
+  font-size:46px; font-weight:300;
+  color:#f0ece4; position:relative; z-index:2; line-height:1;
+  margin-top:20px;
+}
+.fv-date {
+  font-size:9px; letter-spacing:.22em; text-transform:uppercase;
+  color:#5a5650; margin-top:4px; position:relative; z-index:2;
+}
+.fv-bg-word {
+  position:absolute; bottom:55px; left:0; right:0;
+  text-align:center; font-family:'Bebas Neue',sans-serif;
+  font-size:50px; letter-spacing:.18em;
+  color:rgba(201,168,76,0.1); pointer-events:none;
+}
+
+/* Fingerprint in-display */
+.fv-fp {
+  position:absolute; bottom:22px; left:50%;
+  transform:translateX(-50%);
+  width:46px; height:46px; border-radius:50%;
+  border:1px solid rgba(201,168,76,0.28);
+  display:flex; align-items:center; justify-content:center;
+  z-index:3;
+  animation:fvFpPulse 3s ease-in-out infinite;
+}
+.fv-fp-ring {
+  position:absolute; inset:5px; border-radius:50%;
+  border:1px solid rgba(201,168,76,0.12);
+}
+.fv-fp-icon {
+  font-size:18px; opacity:0.45; color:#c9a84c;
+  font-style:normal;
+}
+@keyframes fvFpPulse {
+  0%,100%{box-shadow:0 0 0 0 rgba(201,168,76,0)}
+  50%{box-shadow:0 0 0 10px rgba(201,168,76,0.07)}
+}
+
+/* Frame bottom — haut-parleur principal + USB-C centré */
+.fv-frame-bottom {
+  position:absolute; bottom:0; left:0; right:0;
+  height:18px;
+  display:flex; align-items:center; justify-content:center;
+  gap:0; z-index:2;
+  background:linear-gradient(to top,#0a0a0a,transparent);
+}
+/* Grille gauche */
+.fv-spk-l {
+  display:flex; gap:2px; align-items:center;
+  margin-right:6px;
+}
+.fv-spk-l span {
+  display:block; width:2px; height:5px; border-radius:1px;
+  background:#1e1e1e; border:1px solid #272727;
+  box-shadow:inset 0 1px 1px rgba(0,0,0,.7);
+}
+/* Port USB-C centré — grand et visible */
+.fv-port {
+  width:28px; height:8px; border-radius:4px;
+  background:linear-gradient(to bottom,#0d0d0d,#080808);
+  border:1.5px solid #282828;
+  box-shadow:
+    inset 0 1px 3px rgba(0,0,0,.9),
+    inset 0 -1px 1px rgba(255,255,255,0.03),
+    0 0 0 1px #111;
+  position:relative;
+}
+/* Contacts USB intérieurs */
+.fv-port::after {
+  content:'';
+  position:absolute; top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  width:16px; height:3px; border-radius:1.5px;
+  background:linear-gradient(to right,#1a1a1a,#222,#1a1a1a);
+}
+/* Grille droite */
+.fv-spk-r {
+  display:flex; gap:2px; align-items:center;
+  margin-left:6px;
+}
+.fv-spk-r span {
+  display:block; width:2px; height:5px; border-radius:1px;
+  background:#1e1e1e; border:1px solid #272727;
+  box-shadow:inset 0 1px 1px rgba(0,0,0,.7);
+}
+
+/* Side buttons */
+.fv-btn-r {
+  position:absolute; right:-2.5px; top:105px;
+  width:3px; height:62px; border-radius:0 3px 3px 0;
+  background:linear-gradient(to bottom,#2a2a2a,#181818);
+}
+.fv-btn-l1 {
+  position:absolute; left:-2.5px; top:86px;
+  width:3px; height:28px; border-radius:3px 0 0 3px;
+  background:linear-gradient(to bottom,#2a2a2a,#181818);
+}
+.fv-btn-l2 {
+  position:absolute; left:-2.5px; top:124px;
+  width:3px; height:52px; border-radius:3px 0 0 3px;
+  background:linear-gradient(to bottom,#2a2a2a,#181818);
+}
+
+/* ── FACE ARRIÈRE ── */
+.fv-back {
+  transform:rotateY(180deg);
+  background:linear-gradient(165deg,#1c1c1c 0%,#090909 50%,#161616 100%);
+  border:1.5px solid rgba(201,168,76,0.22);
+  box-shadow:
+    0 60px 120px rgba(0,0,0,0.96),
+    0 0 0 1px rgba(255,255,255,0.02),
+    0 0 60px rgba(201,168,76,0.06),
+    inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.fv-back-sheen {
+  position:absolute; top:0;left:0;right:0;height:42%;
+  background:linear-gradient(165deg,rgba(255,255,255,0.05) 0%,transparent 55%);
+  border-radius:40px 40px 0 0; pointer-events:none;
+}
+
+/* Antennes */
+.fv-ant-top {
+  position:absolute; top:0; left:12%; right:12%; height:1px;
+  background:linear-gradient(to right,transparent,rgba(255,255,255,0.08),transparent);
+}
+.fv-ant-bottom {
+  position:absolute; bottom:0; left:12%; right:12%; height:1px;
+  background:linear-gradient(to right,transparent,rgba(255,255,255,0.08),transparent);
+}
+
+/* ══════════════════════════════════
+   CAMERA ISLAND — rendu réaliste
+   Inspiré Galaxy Ultra / Pixel Pro
+══════════════════════════════════ */
+.fv-cam-island {
+  position:absolute;
+  top:26px; left:50%; transform:translateX(-50%);
+  width:150px; height:162px;
+  /* Aluminium brossé sombre */
+  background:
+    linear-gradient(145deg,#1f1f1f 0%,#111 55%,#1a1a1a 100%);
+  border-radius:32px;
+  /* Légère surélévation 0.8mm simulée */
+  border-top: 1.5px solid #2a2a2a;
+  border-left: 1.5px solid #252525;
+  border-right: 1.5px solid #161616;
+  border-bottom: 1.5px solid #141414;
+  box-shadow:
+    0 4px 0 #0a0a0a,           /* surélévation physique */
+    0 6px 20px rgba(0,0,0,0.9),
+    inset 0 1px 0 rgba(255,255,255,0.05);
+  overflow:hidden;
+}
+/* Brossé aluminium texture */
+.fv-island-sheen {
+  position:absolute; inset:0;
+  background:
+    repeating-linear-gradient(
+      92deg,
+      transparent,
+      transparent 1px,
+      rgba(255,255,255,0.012) 1px,
+      rgba(255,255,255,0.012) 2px
+    );
+  border-radius:32px; pointer-events:none; z-index:0;
+}
+
+/* ── Lentille réaliste : structure concentrique ── */
+.fv-lens {
+  position:absolute;
+  border-radius:50%;
+  z-index:1;
+}
+
+/* MAIN — 62px, haut gauche, optique f/1.8 */
+.fv-lens-main {
+  top:14px; left:13px;
+  width:64px; height:64px;
+  /* Barillet extérieur — aluminium usiné */
+  background:#111;
+  /* Anneaux concentriques métalliques */
+  box-shadow:
+    0 0 0 2px #1c1c1c,   /* bord barillet ext */
+    0 0 0 4px #0d0d0d,   /* sillon */
+    0 0 0 6px #1e1e1e,   /* bague de mise au point */
+    0 0 0 7px #0a0a0a,   /* sillon fin */
+    0 3px 8px rgba(0,0,0,0.9);
+}
+/* Verre de la lentille principale */
+.fv-lens-main::before {
+  content:'';
+  position:absolute; inset:8px;
+  border-radius:50%;
+  /* Coating anti-reflet vert-bleu (comme Leica / Zeiss) */
+  background:
+    radial-gradient(circle at 38% 32%,
+      rgba(40,80,60,0.55) 0%,
+      rgba(10,30,50,0.8) 40%,
+      rgba(4,8,16,0.95) 100%
+    );
+  box-shadow:
+    inset 0 1px 3px rgba(0,0,0,0.9),
+    inset 0 -1px 2px rgba(255,255,255,0.04);
+}
+/* Reflet principal — arc lumineux réaliste */
+.fv-lens-main::after {
+  content:'';
+  position:absolute; inset:8px;
+  border-radius:50%;
+  background:
+    /* Arc de reflet blanc haut-gauche */
+    radial-gradient(ellipse 45% 20% at 30% 20%,
+      rgba(255,255,255,0.18) 0%,
+      transparent 70%
+    ),
+    /* Lueur verte coating */
+    radial-gradient(ellipse 60% 60% at 60% 65%,
+      rgba(30,80,50,0.25) 0%,
+      transparent 70%
+    );
+}
+/* Bague dorée signature Allo FII */
+.fv-lens-ring {
+  position:absolute; inset:-3px;
+  border-radius:50%;
+  border:1.5px solid rgba(201,168,76,0.5);
+  box-shadow:0 0 0 1px rgba(201,168,76,0.12);
+}
+/* Pupille centrale */
+.fv-lens-pupil {
+  position:absolute; inset:30%;
+  border-radius:50%;
+  background:radial-gradient(circle at 40% 35%,
+    #0a1018 0%,
+    #020406 100%
+  );
+  box-shadow:inset 0 1px 2px rgba(0,0,0,1);
+}
+/* Micro-reflet ponctuel */
+.fv-lens-spark {
+  position:absolute;
+  width:5px; height:5px;
+  top:22%; left:26%;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,0.55),transparent);
+}
+
+/* WIDE — 44px, haut droite, 120° */
+.fv-lens-wide {
+  top:16px; right:12px;
+  width:44px; height:44px;
+  background:#0f0f0f;
+  box-shadow:
+    0 0 0 2px #1a1a1a,
+    0 0 0 4px #0c0c0c,
+    0 0 0 5px #181818,
+    0 2px 6px rgba(0,0,0,0.85);
+}
+.fv-lens-wide::before {
+  content:'';
+  position:absolute; inset:6px;
+  border-radius:50%;
+  /* Coating bleu — grand angle */
+  background:radial-gradient(circle at 35% 30%,
+    rgba(20,40,80,0.6) 0%,
+    rgba(5,10,30,0.9) 50%,
+    rgba(2,4,10,0.98) 100%
+  );
+  box-shadow:inset 0 1px 2px rgba(0,0,0,0.95);
+}
+.fv-lens-wide::after {
+  content:'';
+  position:absolute; inset:6px;
+  border-radius:50%;
+  background:radial-gradient(ellipse 40% 18% at 28% 22%,
+    rgba(255,255,255,0.14) 0%, transparent 70%
+  ),
+  radial-gradient(ellipse 50% 50% at 65% 70%,
+    rgba(20,50,100,0.2) 0%, transparent 65%
+  );
+}
+
+/* TELE — 40px, bas gauche, 3x optique */
+.fv-lens-tele {
+  bottom:20px; left:14px;
+  width:40px; height:40px;
+  background:#0e0e0e;
+  box-shadow:
+    0 0 0 2px #1a1a1a,
+    0 0 0 4px #0b0b0b,
+    0 0 0 5px #161616,
+    0 2px 5px rgba(0,0,0,0.8);
+}
+.fv-lens-tele::before {
+  content:'';
+  position:absolute; inset:6px;
+  border-radius:50%;
+  /* Coating violet/ambre — téléobjectif */
+  background:radial-gradient(circle at 36% 30%,
+    rgba(50,20,70,0.55) 0%,
+    rgba(20,10,35,0.85) 50%,
+    rgba(5,3,10,0.98) 100%
+  );
+  box-shadow:inset 0 1px 2px rgba(0,0,0,0.95);
+}
+.fv-lens-tele::after {
+  content:'';
+  position:absolute; inset:6px;
+  border-radius:50%;
+  background:radial-gradient(ellipse 38% 16% at 30% 22%,
+    rgba(255,255,255,0.12) 0%, transparent 65%
+  ),
+  radial-gradient(ellipse 45% 45% at 60% 68%,
+    rgba(80,20,100,0.18) 0%, transparent 65%
+  );
+}
+
+/* Colonne accessoires — droite bas */
+.fv-flash-col {
+  position:absolute;
+  right:14px; bottom:16px;
+  display:flex; flex-direction:column;
+  align-items:center; gap:6px;
+  z-index:2;
+}
+/* Flash LED — double anneau réaliste */
+.fv-flash {
+  width:14px; height:14px; border-radius:50%;
+  background:radial-gradient(circle at 45% 40%,
+    #fff8e0 0%, #f5d060 35%, #c8902a 70%, #8a5c10 100%
+  );
+  border:1px solid #1a1a1a;
+  box-shadow:
+    0 0 0 2px #111,
+    0 0 6px rgba(201,168,76,0.4);
+}
+/* Verre dépoli du flash */
+.fv-flash::after {
+  content:''; position:absolute; inset:2px; border-radius:50%;
+  background:radial-gradient(circle at 38% 35%,
+    rgba(255,255,255,0.6) 0%,
+    rgba(255,240,180,0.2) 50%,
+    transparent 100%
+  );
+}
+/* LiDAR — capteur carré */
+.fv-lidar {
+  width:12px; height:12px; border-radius:3px;
+  background:linear-gradient(145deg,#131320,#0a0a18);
+  border:1px solid #202030;
+  box-shadow:
+    0 0 0 1px #0c0c18,
+    0 0 5px rgba(60,60,200,0.3);
+  position:relative;
+}
+.fv-lidar::after {
+  content:''; position:absolute; inset:2px; border-radius:1.5px;
+  background:radial-gradient(circle,rgba(80,80,220,0.4),transparent);
+}
+/* Micro-mic arrière */
+.fv-mic-back {
+  width:6px; height:6px; border-radius:50%;
+  background:#111;
+  border:1px solid #1c1c1c;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.8);
+}
+
+/* Label île caméra */
+.fv-island-label {
+  position:absolute; bottom:5px; left:0;right:0;
+  text-align:center;
+  font-size:5.5px; letter-spacing:.3em;
+  text-transform:uppercase;
+  color:rgba(180,150,80,0.35);
+  font-family:'DM Sans',sans-serif;
+  z-index:2;
+}
+
+/* Logo dos */
+.fv-back-logo {
+  position:absolute; bottom:62px; left:0;right:0;
+  text-align:center;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:17px; letter-spacing:.45em;
+  color:rgba(201,168,76,0.3);
+}
+.fv-back-sub {
+  position:absolute; bottom:46px; left:0;right:0;
+  text-align:center;
+  font-size:6.5px; letter-spacing:.32em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,0.1);
+  font-family:'DM Sans',sans-serif;
+}
+
+/* Bas dos */
+.fv-back-frame-bottom {
+  position:absolute; bottom:0;left:0;right:0;
+  height:18px;
+  display:flex; align-items:center; justify-content:center; gap:0;
+  background:linear-gradient(to top,#080808,transparent);
+}
+.fv-back-port {
+  width:28px; height:8px; border-radius:4px;
+  background:linear-gradient(to bottom,#0c0c0c,#070707);
+  border:1.5px solid #222;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.9), 0 0 0 1px #0e0e0e;
+  position:relative;
+}
+.fv-back-port::after {
+  content:''; position:absolute; top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  width:16px; height:3px; border-radius:1.5px;
+  background:linear-gradient(to right,#181818,#202020,#181818);
+}
+.fv-back-spk-l, .fv-back-spk-r {
+  display:flex; gap:2px; align-items:center;
+}
+.fv-back-spk-l { margin-right:6px; }
+.fv-back-spk-r { margin-left:6px; }
+.fv-back-spk-l span, .fv-back-spk-r span {
+  display:block; width:2px; height:5px; border-radius:1px;
+  background:#1c1c1c; border:1px solid #242424;
+}
+.fv-back-frame-top {
+  position:absolute; top:0;left:0;right:0; height:12px;
+}
+
+/* Hint */
+.fv-hint {
+  margin-top:14px; text-align:center;
+  font-size:9px; letter-spacing:.3em; text-transform:uppercase;
+  color:#5a5650;
+  animation:fvHint 2.5s ease-in-out infinite;
+}
+@keyframes fvHint{0%,100%{opacity:.35}50%{opacity:.9}}
+
+/* Viewer info panel */
+.viewer-info { max-width:380px; display:flex; flex-direction:column; gap:0; }
+.view-tab-row {
+  display:flex; gap:1px; background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.06); margin-bottom:24px;
+}
+.view-tab {
+  flex:1; padding:10px 6px; text-align:center;
+  font-size:8px; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--white-dim); background:transparent; cursor:none;
+  transition:all .3s; border:none;
+}
+.view-tab.active { background:rgba(201,168,76,0.1); color:var(--gold); }
+.view-tab:hover { color:var(--white); }
+.view-panel { display:none; }
+.view-panel.active { display:flex; flex-direction:column; gap:14px; }
+.vp-title { font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:600; line-height:1.1; }
+.vp-desc { font-size:13px; color:var(--white-dim); line-height:1.85; }
+.vp-spec-row { display:flex; flex-direction:column; gap:0; margin-top:4px; }
+.vp-spec {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.04); font-size:12px;
+}
+.vp-spec-k { color:var(--white-dim); letter-spacing:.06em; }
+.vp-spec-v { color:var(--gold); font-family:'Bebas Neue',sans-serif; font-size:14px; letter-spacing:.08em; }
+.view-flip-btn {
+  margin-top:16px; padding:12px 24px; border:1px solid rgba(201,168,76,0.35);
+  background:transparent; color:var(--gold); font-size:9px; letter-spacing:.3em;
+  text-transform:uppercase; cursor:none; transition:all .3s; align-self:flex-start;
+}
+.view-flip-btn:hover { background:rgba(201,168,76,0.08); }
+
+/* ── SCROLL REVEAL ── */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">ALLO <span>FII</span></div>
+  <ul class="nav-links">
+    <li><a href="#design">Design</a></li>
+    <li><a href="#specs">Specs</a></li>
+    <li><a href="#identite">Identité</a></li>
+    <li><a href="#couleurs">Couleurs</a></li>
+
+  </ul>
+  <button class="nav-cta">Concept 2025</button>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-orb"></div>
+
+  <div class="hero-eyebrow">Concept Phone · Sénégal · 2025</div>
+  <h1 class="hero-title">ALLO</h1>
+  <div class="hero-title-sub">FII</div>
+  <p class="hero-tagline">Né ici. Conçu pour ici. Fait pour le monde.</p>
+
+  <!-- 3-phone scene -->
+  <div class="phone-wrap">
+    <div class="phone-scene">
+
+      <!-- Back left = gold color -->
+      <div class="phone back-left">
+        <div class="phone-shadow"></div>
+        <div class="phone-body" style="background:linear-gradient(160deg,#c9a84c,#6a5020,#a88030);">
+          <div class="cam-module">
+            <div class="cam-lens"></div><div class="cam-lens sm"></div>
+            <div class="cam-lens sm"></div><div class="cam-flash"></div>
+          </div>
+          <div class="phone-logo-engraved">ALLO FII</div>
+          <div class="phone-btn-r"></div>
+          <div class="phone-btn-l1"></div><div class="phone-btn-l2"></div>
+          <div class="phone-screen">
+            <div class="phone-screen-glow"></div>
+            <div class="phone-notch"><div class="notch-dot"></div><div class="notch-cam"></div></div>
+            <div class="phone-time" id="t2">--:--</div>
+            <div class="phone-date-str">Dakar · Sénégal</div>
+            <div class="phone-wallpaper-word">FII</div>
+          </div>
+        </div>
+        <div class="phone-view-label">Or de Dakar</div>
+      </div>
+
+      <!-- MAIN = midnight -->
+      <div class="phone main">
+        <div class="phone-shadow"></div>
+        <div class="phone-body">
+          <div class="cam-module">
+            <div class="cam-lens"></div><div class="cam-lens sm"></div>
+            <div class="cam-lens sm"></div><div class="cam-flash"></div>
+          </div>
+          <div class="phone-logo-engraved">ALLO FII</div>
+          <div class="phone-btn-r"></div>
+          <div class="phone-btn-l1"></div><div class="phone-btn-l2"></div>
+          <div class="phone-screen">
+            <div class="phone-screen-glow"></div>
+            <div class="phone-notch"><div class="notch-dot"></div><div class="notch-cam"></div></div>
+            <div class="phone-time" id="t1">--:--</div>
+            <div class="phone-date-str">Dakar · Sénégal</div>
+            <div class="phone-wallpaper-word">FII</div>
+          </div>
+        </div>
+        <div class="phone-view-label">Midnight Black — Flagship</div>
+      </div>
+
+      <!-- Back right = terracotta -->
+      <div class="phone back-right">
+        <div class="phone-shadow"></div>
+        <div class="phone-body" style="background:linear-gradient(160deg,#7a3020,#3a1008,#601a0a);">
+          <div class="cam-module">
+            <div class="cam-lens"></div><div class="cam-lens sm"></div>
+            <div class="cam-lens sm"></div><div class="cam-flash"></div>
+          </div>
+          <div class="phone-logo-engraved">ALLO FII</div>
+          <div class="phone-btn-r"></div>
+          <div class="phone-btn-l1"></div><div class="phone-btn-l2"></div>
+          <div class="phone-screen">
+            <div class="phone-screen-glow"></div>
+            <div class="phone-notch"><div class="notch-dot"></div><div class="notch-cam"></div></div>
+            <div class="phone-time" id="t3">--:--</div>
+            <div class="phone-date-str">Dakar · Sénégal</div>
+            <div class="phone-wallpaper-word">FII</div>
+          </div>
+        </div>
+        <div class="phone-view-label">Terre de Kaolack</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    Découvrir
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ DESIGN ══ -->
+<section id="design">
+  <div class="container">
+    <div class="design-intro reveal">
+      <div>
+        <div class="sec-label">Section Design</div>
+        <h2 class="sec-title">L'élégance<br>dans chaque<br>millimètre</h2>
+      </div>
+      <div>
+        <p class="sec-body">Le Allo FII est construit autour d'une obsession : la finesse. À 6.4mm d'épaisseur, il se glisse dans la poche comme un secret. Son châssis en aluminium aéronautique 7000 series est à la fois léger et robuste — pensé pour résister aux journées intenses sans jamais trahir son élégance.</p>
+        <br>
+        <p class="sec-body">Chaque arrondi, chaque angle, chaque surface a été pensé pour correspondre à une esthétique premium africaine : sobre en façade, riche dans les détails.</p>
+      </div>
+    </div>
+
+    <!-- FLIP PHONE VIEWER -->
+    <div class="phone-viewer reveal">
+
+      <!-- Flip phone -->
+      <div style="display:flex;flex-direction:column;align-items:center;">
+        <div class="fv-wrap" id="flipWrap">
+          <div class="fv-inner" id="flipInner">
+
+            <!-- ═══ FRONT FACE ═══ -->
+            <div class="fv-front">
+              <!-- Slim frame top -->
+              <div class="fv-frame-top">
+                <div class="fv-speaker-top"></div>
+              </div>
+              <!-- Screen -->
+              <div class="fv-screen">
+                <div class="fv-screen-glow"></div>
+                <!-- Punch-hole notch -->
+                <div class="fv-notch">
+                  <div class="fv-notch-ir"></div>
+                  <div class="fv-notch-cam"></div>
+                  <div class="fv-notch-dot"></div>
+                </div>
+                <!-- Time -->
+                <div class="fv-time" id="tf1">--:--</div>
+                <div class="fv-date">Dakar · Sénégal</div>
+                <div class="fv-bg-word">FII</div>
+                <!-- Fingerprint zone -->
+                <div class="fv-fp">
+                  <div class="fv-fp-ring"></div>
+                  <div class="fv-fp-icon">⌂</div>
+                </div>
+              </div>
+              <!-- Slim frame bottom -->
+              <div class="fv-frame-bottom">
+                <div class="fv-spk-l"><span></span><span></span><span></span><span></span><span></span></div>
+                <div class="fv-port"></div>
+                <div class="fv-spk-r"><span></span><span></span><span></span><span></span><span></span></div>
+              </div>
+              <!-- Side buttons -->
+              <div class="fv-btn-r"></div>
+              <div class="fv-btn-l1"></div>
+              <div class="fv-btn-l2"></div>
+              <!-- Edge shine -->
+              <div class="fv-edge-shine"></div>
+            </div>
+
+            <!-- ═══ BACK FACE ═══ -->
+            <div class="fv-back">
+              <!-- Slim top frame -->
+              <div class="fv-back-frame-top"></div>
+              <!-- Metallic sheen -->
+              <div class="fv-back-sheen"></div>
+              <!-- Antenna lines -->
+              <div class="fv-ant-top"></div>
+              <div class="fv-ant-bottom"></div>
+
+              <!-- ★ CAMERA ISLAND ★ -->
+              <div class="fv-cam-island">
+                <div class="fv-island-sheen"></div>
+
+                <!-- Lentille principale 108MP — grande, haut gauche -->
+                <div class="fv-lens fv-lens-main">
+                  <div class="fv-lens-ring"></div>
+                  <div class="fv-lens-pupil"></div>
+                  <div class="fv-lens-spark"></div>
+                </div>
+
+                <!-- Grand angle 50MP — haut droite -->
+                <div class="fv-lens fv-lens-wide"></div>
+
+                <!-- Téléobjectif 30MP 3x — bas gauche -->
+                <div class="fv-lens fv-lens-tele"></div>
+
+                <!-- Flash · LiDAR · Mic — bas droite -->
+                <div class="fv-flash-col">
+                  <div class="fv-flash"></div>
+                  <div class="fv-lidar"></div>
+                  <div class="fv-mic-back"></div>
+                </div>
+
+                <div class="fv-island-label">108MP · AI TRIPLE CAM</div>
+              </div>
+
+              <!-- Logo engraved -->
+              <div class="fv-back-logo">ALLO FII</div>
+              <div class="fv-back-sub">NÉ ICI · MADE IN SENEGAL 🇸🇳</div>
+
+              <!-- Bottom bar -->
+              <div class="fv-back-frame-bottom">
+                <div class="fv-back-spk-l"><span></span><span></span><span></span><span></span><span></span></div>
+                <div class="fv-back-port"></div>
+                <div class="fv-back-spk-r"><span></span><span></span><span></span><span></span><span></span></div>
+              </div>
+              <!-- Side buttons mirror -->
+              <div class="fv-btn-r"></div>
+              <div class="fv-btn-l1"></div>
+              <div class="fv-btn-l2"></div>
+            </div>
+
+          </div>
+        </div>
+        <div class="fv-hint" id="flipHint">↺ Survoler pour voir la face arrière</div>
+      </div>
+
+      <!-- Info panel -->
+      <div class="viewer-info">
+        <div class="view-tab-row">
+          <button class="view-tab active" onclick="switchPanel('front',this)">Face avant</button>
+          <button class="view-tab" onclick="switchPanel('back',this)">Face arrière</button>
+          <button class="view-tab" onclick="switchPanel('bio',this)">Biométrie</button>
+          <button class="view-tab" onclick="switchPanel('build',this)">Build</button>
+        </div>
+
+        <div class="view-panel active" id="panel-front">
+          <div class="vp-title">Face avant —<br>L'écran flagship</div>
+          <div class="vp-desc">Dalle AMOLED 6.7" 120Hz bord à bord. Bords ultra-fins 1.8mm sur 3 côtés. Poinçon centré avec Face ID 3D intégré. Gorilla Glass 6. Lisible à 1800 nits sous le soleil de Dakar.</div>
+          <div class="vp-spec-row">
+            <div class="vp-spec"><span class="vp-spec-k">Écran</span><span class="vp-spec-v">6.7" AMOLED</span></div>
+            <div class="vp-spec"><span class="vp-spec-k">Rafraîchissement</span><span class="vp-spec-v">120 Hz</span></div>
+            <div class="vp-spec"><span class="vp-spec-k">Luminosité</span><span class="vp-spec-v">1800 nits</span></div>
+            <div class="vp-spec"><span class="vp-spec-k">Bords latéraux</span><span class="vp-spec-v">1.8 mm slim</span></div>
+            <div class="vp-spec"><span class="vp-spec-k">🔑 Fingerprint</span><span class="vp-spec-v">Sous écran · 0.3s</span></div>
+            <div class="vp-spec"><span class="vp-spec-k">👤 Face ID</span><span class="vp-spec-v">Poinçon · 3D IR</span></div>
+          </div>
+          <button class="view-flip-btn" onclick="switchPanel('bio',document.querySelectorAll(\'.view-tab\')[2])">Voir la biométrie →</button>
+        </div>
+
+        <div class="view-panel" id="panel-back">
+          <div class="vp-title">Face arrière —<br>L'îlot caméra</div>
+          <div class="vp-desc">Triple module 108MP dans un îlot aluminium surélevé de 0.8mm. Flash LED dorée signature Allo FII. Design symétrique avec logo gravé au laser au centre.</div>
+          <div class="vp-spec-row">
+            <div class="vp-spec"><span class="vp-spec-k">Principal</span><span class="vp-spec-v">108 MP f/1.8</span></div>
+            <div class="vp-spec"><span class="vp-spec-k">Ultra grand angle</span><span class="vp-spec-v">50 MP 120°</span></div>
+            <div class="vp-spec"><span class="vp-spec-k">Téléobjectif</span><span class="vp-spec-v">30 MP 3x optique</span></div>
+            <div class="vp-spec"><span class="vp-spec-k">Flash</span><span class="vp-spec-v">LED dorée signature</span></div>
+            <div class="vp-spec"><span class="vp-spec-k">LiDAR</span><span class="vp-spec-v">Autofocus 0.1s</span></div>
+          </div>
+          <button class="view-flip-btn" onclick="doFlip()">← Voir la face avant</button>
+        </div>
+
+        <div class="view-panel" id="panel-bio">
+          <div class="vp-title">Biométrie —<br>Double sécurité</div>
+          <div class="vp-desc">Deux systèmes complémentaires : empreinte optique sous l'écran et Face ID 3D infrarouge dans le poinçon. Sécurité maximale, déverrouillage instantané.</div>
+          <div style="background:rgba(201,168,76,0.05);border:1px solid rgba(201,168,76,0.15);padding:14px 16px;margin:8px 0 10px;">
+            <div style="font-size:9px;letter-spacing:.3em;color:var(--gold);margin-bottom:10px;text-transform:uppercase;">◉ Fingerprint In-Display</div>
+            <div class="vp-spec-row">
+              <div class="vp-spec"><span class="vp-spec-k">Type</span><span class="vp-spec-v">Optique sous écran</span></div>
+              <div class="vp-spec"><span class="vp-spec-k">Vitesse</span><span class="vp-spec-v">0.3 seconde</span></div>
+              <div class="vp-spec"><span class="vp-spec-k">Précision</span><span class="vp-spec-v">99.8%</span></div>
+              <div class="vp-spec"><span class="vp-spec-k">Mains humides</span><span class="vp-spec-v">✓ Oui</span></div>
+            </div>
+          </div>
+          <div style="background:rgba(80,130,255,0.04);border:1px solid rgba(80,130,255,0.12);padding:14px 16px;">
+            <div style="font-size:9px;letter-spacing:.3em;color:#6aa0ff;margin-bottom:10px;text-transform:uppercase;">👤 Face ID 3D Infrarouge</div>
+            <div class="vp-spec-row">
+              <div class="vp-spec"><span class="vp-spec-k">Type</span><span class="vp-spec-v">IR 3D · 30 000 pts</span></div>
+              <div class="vp-spec"><span class="vp-spec-k">Vitesse</span><span class="vp-spec-v">0.4 seconde</span></div>
+              <div class="vp-spec"><span class="vp-spec-k">Nuit / Masque</span><span class="vp-spec-v">✓ Oui</span></div>
+              <div class="vp-spec"><span class="vp-spec-k">Sécurité</span><span class="vp-spec-v">1 / 1 000 000</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="view-panel" id="panel-build">
+          <div class="vp-title">Build —<br>Fabrication</div>
+          <div class="vp-desc">Châssis usiné CNC dans un bloc d'aluminium 7000 series. Finition sablée mate. Antennes polycarbonate invisibles intégrées dans les bandes de transition haut et bas.</div>
+          <div class="vp-spec-row">
+            <div class="vp-spec"><span class="vp-spec-k">Châssis</span><span class="vp-spec-v">Alu 7000 CNC</span></div>
+            <div class="vp-spec"><span class="vp-spec-k">Épaisseur totale</span><span class="vp-spec-v">6.4 mm</span></div>
+            <div class="vp-spec"><span class="vp-spec-k">Bords écran</span><span class="vp-spec-v">1.8 mm · 3 côtés</span></div>
+            <div class="vp-spec"><span class="vp-spec-k">Poids</span><span class="vp-spec-v">175 g</span></div>
+            <div class="vp-spec"><span class="vp-spec-k">Résistance</span><span class="vp-spec-v">IP67</span></div>
+            <div class="vp-spec"><span class="vp-spec-k">Port USB-C</span><span class="vp-spec-v">3.2 Gen2 · Centré bas</span></div>
+            <div class="vp-spec"><span class="vp-spec-k">🔊 HP principal</span><span class="vp-spec-v">12mm · Bas du châssis</span></div>
+            <div class="vp-spec"><span class="vp-spec-k">🎵 Stéréo</span><span class="vp-spec-v">HP bas + Tweeter haut</span></div>
+            <div class="vp-spec"><span class="vp-spec-k">🌐 Surround</span><span class="vp-spec-v">Dolby Atmos · 360°</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Feature grid -->
+    <div class="design-feature-grid reveal" style="margin-top:80px;">
+      <div class="design-feat">
+        <div class="feat-number">01</div>
+        <div class="feat-title">Ultra-fin 6.4mm</div>
+        <div class="feat-desc">Le châssis le plus fin de sa catégorie. Aluminium aéronautique 7000 series brossé à froid. 175g sur la balance. Un équilibre parfait entre légèreté et solidité.</div>
+      </div>
+      <div class="design-feat">
+        <div class="feat-number">02</div>
+        <div class="feat-title">Écran AMOLED 6.7"</div>
+        <div class="feat-desc">Dalle 120Hz avec une luminosité max de 1800 nits — parfaitement lisible sous le soleil de Dakar. Bords incurvés 2.5D. Gorilla Glass 6 en protection.</div>
+      </div>
+      <div class="design-feat">
+        <div class="feat-number">03</div>
+        <div class="feat-title">Triple caméra IA</div>
+        <div class="feat-desc">Module caméra 108MP avec algorithme IA optimisé pour les tons de peau africains, la lumière de la savane, et les nuits dakaroises. Grand angle 120°.</div>
+      </div>
+      <div class="design-feat">
+        <div class="feat-number">04</div>
+        <div class="feat-title">Résistance IP67</div>
+        <div class="feat-desc">Anti-poussière et anti-eau jusqu'à 1m. Testés sous la pluie de l'hivernage et dans le sable du Sahel. Fait pour la réalité africaine.</div>
+      </div>
+      <div class="design-feat">
+        <div class="feat-number">05</div>
+        <div class="feat-title">Capteur d'empreinte</div>
+        <div class="feat-desc">Lecteur d'empreinte optique sous l'écran. Déverrouillage en 0.3s. Reconnaît l'empreinte même avec les mains légèrement humides.</div>
+      </div>
+      <div class="design-feat">
+        <div class="feat-number">06</div>
+        <div class="feat-title">FII OS</div>
+        <div class="feat-desc">Android 15 avec la surcouche FII OS. Interface disponible en Wolof, Français et Anglais. Intégration native des paiements mobile money (Wave, Orange Money).</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ SPECS ══ -->
+<section id="specs">
+  <div class="container">
+    <div class="specs-hero reveal">
+      <div>
+        <div class="sec-label">Fiche Technique</div>
+        <h2 class="sec-title">Des specs<br>conçues pour<br>l'Afrique</h2>
+        <p class="sec-body">Chaque composant a été choisi pour répondre aux réalités du continent : chaleur, poussière, longues journées sans courant, réseaux variables.</p>
+      </div>
+      <div class="spec-bar-list reveal">
+        <div class="spec-bar-item">
+          <div class="spec-bar-header">
+            <span class="spec-bar-name">Autonomie batterie</span>
+            <span class="spec-bar-val">5500 mAh</span>
+          </div>
+          <div class="spec-bar-track"><div class="spec-bar-fill" data-width="92"></div></div>
+        </div>
+        <div class="spec-bar-item">
+          <div class="spec-bar-header">
+            <span class="spec-bar-name">Résolution caméra</span>
+            <span class="spec-bar-val">108 MP</span>
+          </div>
+          <div class="spec-bar-track"><div class="spec-bar-fill" data-width="88"></div></div>
+        </div>
+        <div class="spec-bar-item">
+          <div class="spec-bar-header">
+            <span class="spec-bar-name">RAM</span>
+            <span class="spec-bar-val">12 Go</span>
+          </div>
+          <div class="spec-bar-track"><div class="spec-bar-fill" data-width="82"></div></div>
+        </div>
+        <div class="spec-bar-item">
+          <div class="spec-bar-header">
+            <span class="spec-bar-name">Taux de rafraîchissement</span>
+            <span class="spec-bar-val">120 Hz</span>
+          </div>
+          <div class="spec-bar-track"><div class="spec-bar-fill" data-width="78"></div></div>
+        </div>
+        <div class="spec-bar-item">
+          <div class="spec-bar-header">
+            <span class="spec-bar-name">Charge rapide</span>
+            <span class="spec-bar-val">65W</span>
+          </div>
+          <div class="spec-bar-track"><div class="spec-bar-fill" data-width="85"></div></div>
+        </div>
+        <div class="spec-bar-item">
+          <div class="spec-bar-header">
+            <span class="spec-bar-name">Épaisseur</span>
+            <span class="spec-bar-val">6.4 mm</span>
+          </div>
+          <div class="spec-bar-track"><div class="spec-bar-fill" data-width="96"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="specs-grid-full reveal">
+      <div class="spec-tile"><div class="spec-icon">📱</div><div class="spec-cat">Écran</div><div class="spec-val">6.7" AMOLED</div><div class="spec-info">120Hz · FHD+ · 1800 nits<br>Gorilla Glass 6 · 2.5D</div></div>
+      <div class="spec-tile"><div class="spec-icon">⚡</div><div class="spec-cat">Batterie</div><div class="spec-val">5500 mAh</div><div class="spec-info">Charge 65W · 2 jours<br>Charge sans fil 15W</div></div>
+      <div class="spec-tile"><div class="spec-icon">📸</div><div class="spec-cat">Caméra</div><div class="spec-val">108 MP</div><div class="spec-info">Triple capteur · IA<br>Ultra grand angle 120°</div></div>
+      <div class="spec-tile"><div class="spec-icon">🧠</div><div class="spec-cat">Processeur</div><div class="spec-val">Octa-Core</div><div class="spec-info">12 Go RAM · 256 Go<br>Extension microSD 1To</div></div>
+      <div class="spec-tile"><div class="spec-icon">🔊</div><div class="spec-cat">Audio</div><div class="spec-val">Stéréo + Surround</div><div class="spec-info">HP principal 12mm bas<br>Tweeter haut · Dolby Atmos<br>Spatial Audio 360°</div></div>
+      <div class="spec-tile"><div class="spec-icon">📡</div><div class="spec-cat">Connectivité</div><div class="spec-val">Dual SIM 5G</div><div class="spec-info">Wi-Fi 6 · BT 5.3 · NFC<br>USB-C 3.2 Gen2 centré bas<br>OTG · DP Alt Mode</div></div>
+      <div class="spec-tile"><div class="spec-icon">🛡️</div><div class="spec-cat">Résistance</div><div class="spec-val">IP67</div><div class="spec-info">Anti-eau · Anti-poussière<br>Testés climat africain</div></div>
+      <div class="spec-tile"><div class="spec-icon">🏗️</div><div class="spec-cat">Dimensions</div><div class="spec-val">6.4 mm</div><div class="spec-info">175g · Alu 7000 series<br>Finition sablée mate</div></div>
+      <div class="spec-tile"><div class="spec-icon">🌍</div><div class="spec-cat">Logiciel</div><div class="spec-val">FII OS</div><div class="spec-info">Android 15 · Wolof/FR/EN<br>Wave · Orange Money natif</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ IDENTITE ══ -->
+<section id="identite">
+  <div class="container">
+    <div class="sec-label reveal">Notre Histoire</div>
+    <h2 class="sec-title reveal">Plus qu'un téléphone.<br>Une identité africaine.</h2>
+
+    <div class="identity-layout" style="margin-top:60px;">
+      <div class="reveal">
+        <div class="brand-card">
+          <div class="brand-logo-big">
+            <span class="blab-allo">ALLO</span>
+            <div class="blab-line"></div>
+            <span class="blab-fii">FII</span>
+            <div class="blab-sub">Premier concept phone sénégalais</div>
+            <div class="blab-flag">🇸🇳</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="identity-story">
+          <div class="story-block">
+            <div class="story-word">ALLO</div>
+            <div class="story-def">Le premier mot qu'on prononce quand on décroche. La <strong>connexion</strong>, la <strong>communication</strong>, le lien entre les gens. Universel, immédiat, humain. C'est la promesse de ce téléphone : te connecter à ceux qui comptent.</div>
+          </div>
+          <div class="story-block">
+            <div class="story-word">FII — « Ici » en Wolof</div>
+            <div class="story-def">Ancré dans notre sol, notre langue, notre quotidien. FII dit : <strong>« je viens de là où tu viens »</strong>. Ce n'est pas un téléphone importé. C'est le nôtre. Pensé à Dakar, pour Dakar, et pour le monde.</div>
+          </div>
+          <div class="story-block">
+            <div class="story-word">La Vision</div>
+            <div class="story-def">Pourquoi nos téléphones ne nous ressemblent-ils pas ? Pourquoi ne parlent-ils pas wolof ? Pourquoi ne comprennent-ils pas notre lumière, nos tons de peau, nos coupures de courant ? <strong>Allo FII est la réponse.</strong></div>
+          </div>
+        </div>
+
+        <div class="timeline" style="margin-top:40px;">
+          <div class="timeline-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-phase">Phase 1 · Maintenant</div>
+              <div class="tl-text"><strong>Concept & Vision</strong> — Définir l'identité de la marque, le design, les specs et la stratégie.</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-phase">Phase 2 · Court terme</div>
+              <div class="tl-text"><strong>Communauté</strong> — Construire une audience, des réseaux sociaux, trouver des partenaires et investisseurs locaux.</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-phase">Phase 3 · Moyen terme</div>
+              <div class="tl-text"><strong>Prototype</strong> — Premier prototype physique avec des partenaires de fabrication en Asie ou en Afrique.</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-phase">Phase 4 · Long terme</div>
+              <div class="tl-text"><strong>Lancement</strong> — Allo FII disponible au Sénégal, puis dans toute l'Afrique de l'Ouest.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ COULEURS ══ -->
+<section id="couleurs">
+  <div class="container">
+    <div class="colors-intro reveal">
+      <div>
+        <div class="sec-label">Palette de Couleurs</div>
+        <h2 class="sec-title">Des teintes<br>qui parlent<br>de chez nous</h2>
+        <p class="sec-body">Chaque coloris est une invitation à un endroit du Sénégal et de l'Afrique. Du sable des plages de Saly à la terre rouge de Kaolack, en passant par les forêts de Casamance.</p>
+        <br>
+        <div class="color-selector">
+          <button class="color-btn active" data-color="midnight" onclick="selectColor(this,'midnight')">
+            <div class="color-swatch-dot dot-midnight"></div>
+            <div class="color-btn-info">
+              <div class="color-btn-name">Midnight Black</div>
+              <div class="color-btn-inspo">La nuit de Dakar</div>
+            </div>
+            <div class="color-btn-badge">★ Flagship</div>
+          </button>
+          <button class="color-btn" data-color="gold" onclick="selectColor(this,'gold')">
+            <div class="color-swatch-dot dot-gold"></div>
+            <div class="color-btn-info">
+              <div class="color-btn-name">Or de Dakar</div>
+              <div class="color-btn-inspo">Le coucher de soleil sur l'île de Gorée</div>
+            </div>
+            <div class="color-btn-badge">Édition</div>
+          </button>
+          <button class="color-btn" data-color="sand" onclick="selectColor(this,'sand')">
+            <div class="color-swatch-dot dot-sand"></div>
+            <div class="color-btn-info">
+              <div class="color-btn-name">Sable de Saly</div>
+              <div class="color-btn-inspo">Les plages de la Petite Côte</div>
+            </div>
+            <div class="color-btn-badge">Édition</div>
+          </button>
+          <button class="color-btn" data-color="terracotta" onclick="selectColor(this,'terracotta')">
+            <div class="color-swatch-dot dot-terracotta"></div>
+            <div class="color-btn-info">
+              <div class="color-btn-name">Terre de Kaolack</div>
+              <div class="color-btn-inspo">La terre rouge du Saloum</div>
+            </div>
+            <div class="color-btn-badge">Édition</div>
+          </button>
+          <button class="color-btn" data-color="forest" onclick="selectColor(this,'forest')">
+            <div class="color-swatch-dot dot-forest"></div>
+            <div class="color-btn-info">
+              <div class="color-btn-name">Forêt de Casamance</div>
+              <div class="color-btn-inspo">Le vert profond du Sud</div>
+            </div>
+            <div class="color-btn-badge">Édition</div>
+          </button>
+        </div>
+      </div>
+
+      <div class="color-display-wrap reveal">
+        <div class="color-display cd-midnight" id="colorDisplay">
+          <div class="color-display-name" id="colorDisplayName">MIDNIGHT</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ MANIFESTO ══ -->
+<section id="manifesto">
+  <div class="manifesto-quote reveal">
+    « Le téléphone de demain ne viendra pas forcément de Cupertino ou de Séoul. Il pourrait très bien venir de <em>Dakar</em>. »
+  </div>
+  <div class="manifesto-source reveal">— Vision Allo FII · Sénégal · 2025</div>
+
+  <div class="values-row reveal">
+    <div class="value-pill"><div class="value-icon">🌍</div><div class="value-label">Africain</div></div>
+    <div class="value-pill"><div class="value-icon">⚡</div><div class="value-label">Innovant</div></div>
+    <div class="value-pill"><div class="value-icon">🎯</div><div class="value-label">Accessible</div></div>
+    <div class="value-pill"><div class="value-icon">🤝</div><div class="value-label">Communauté</div></div>
+    <div class="value-pill"><div class="value-icon">🏆</div><div class="value-label">Premium</div></div>
+  </div>
+</section>
+
+
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-brand">ALLO <span>FII</span></div>
+  <div class="footer-center">
+    <div class="footer-flag">🇸🇳</div>
+    <div class="footer-made">Made in Senegal</div>
+  </div>
+  <div class="footer-right">
+    <div class="footer-copy">Concept Phone · © 2025 Allo FII</div>
+    <div class="footer-dream">Un rêve sénégalais pour le monde</div>
+  </div>
+</footer>
+
+<script>
+// ── FLIP PHONE ──
+let flipped = false;
+const flipWrap = document.getElementById('flipWrap');
+const flipHint = document.getElementById('flipHint');
+// Hover flips, but panels also control it
+if(flipWrap){
+  flipWrap.addEventListener('mouseenter',()=>{
+    if(!flipped){ flipWrap.classList.add('flipped'); syncPanel('back'); }
+  });
+  flipWrap.addEventListener('mouseleave',()=>{
+    if(!flipped){ flipWrap.classList.remove('flipped'); syncPanel('front'); }
+  });
+}
+function doFlip(){
+  flipped=!flipped;
+  if(flipWrap) flipWrap.classList.toggle('flipped',flipped);
+  if(flipHint) flipHint.textContent = flipped ? '↺ Survoler pour face avant' : '↺ Survoler pour face arrière';
+  syncPanel(flipped?'back':'front');
+}
+function switchPanel(name,btn){
+  const tabs = document.querySelectorAll('.view-tab');
+  tabs.forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.view-panel').forEach(p=>p.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  const p = document.getElementById('panel-'+name);
+  if(p) p.classList.add('active');
+  const shouldFlip=(name==='back');
+  if(flipWrap) flipWrap.classList.toggle('flipped',shouldFlip);
+  flipped=shouldFlip;
+}
+function syncPanel(name){
+  const names=['front','back','bio','build'];
+  document.querySelectorAll('.view-tab').forEach((t,i)=>t.classList.toggle('active',names[i]===name));
+  document.querySelectorAll('.view-panel').forEach(p=>p.classList.remove('active'));
+  const p=document.getElementById('panel-'+name);
+  if(p)p.classList.add('active');
+}
+function switchPanelByName(name){ syncPanel(name); }
+
+// ── CURSOR ──
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX; my=e.clientY;
+  cursor.style.left=mx-4+'px'; cursor.style.top=my-4+'px';
+});
+function animRing(){
+  rx+=(mx-rx)*.12; ry+=(my-ry)*.12;
+  ring.style.left=rx-18+'px'; ring.style.top=ry-18+'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+document.querySelectorAll('a,button,.color-btn,.phone').forEach(el=>{
+  el.addEventListener('mouseenter',()=>ring.classList.add('hovered'));
+  el.addEventListener('mouseleave',()=>ring.classList.remove('hovered'));
+});
+
+// ── CLOCK ──
+function clock(){
+  const n=new Date();
+  const t=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
+  ['t1','t2','t3','tf1'].forEach(id=>{ const el=document.getElementById(id); if(el)el.textContent=t; });
+}
+clock(); setInterval(clock,30000);
+
+// ── COLOR SELECTOR ──
+const colorMap = {
+  midnight:{ cls:'cd-midnight', label:'MIDNIGHT' },
+  gold:    { cls:'cd-gold',     label:'OR DE DAKAR' },
+  sand:    { cls:'cd-sand',     label:'SABLE DE SALY' },
+  terracotta:{ cls:'cd-terracotta', label:'TERRE DE KAOLACK' },
+  forest:  { cls:'cd-forest',   label:'CASAMANCE' },
+};
+function selectColor(btn, color){
+  document.querySelectorAll('.color-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const display = document.getElementById('colorDisplay');
+  const label = document.getElementById('colorDisplayName');
+  display.className = 'color-display '+colorMap[color].cls;
+  label.textContent = colorMap[color].label;
+}
+
+// ── SCROLL REVEAL ──
+const ro = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{ threshold:0.1 });
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+// ── SPEC BARS ──
+const bro = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.spec-bar-fill').forEach(bar=>{
+        bar.style.width = bar.dataset.width+'%';
+      });
+    }
+  });
+},{ threshold:0.3 });
+document.querySelectorAll('.spec-bar-list').forEach(el=>bro.observe(el));
+</script>
+</body>
+</html>
